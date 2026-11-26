@@ -94,6 +94,7 @@ class LockedA3Model:
         normalized = {}
         absent = []
         row = []
+        precisions = self.payload.get("measurement_precision", {})
         for feature in self.features:
             value = values[feature]
             if value is None or (isinstance(value, float) and math.isnan(value)):
@@ -108,8 +109,10 @@ class LockedA3Model:
                 raise ValueError(f"{feature} must be finite")
             if feature in ("Male", "HTN", "DM", "Smoke") and number not in (0, 1):
                 raise ValueError(f"{feature} must be 0 or 1")
-            if feature in ("ratio_AV_DF", "ratio_AV_medianDiameter") and number <= 0:
+            if feature in ("ratio_AV_DF", "ELM_ISOS_OuterRing_um", "RPE_Mean_um") and number <= 0:
                 raise ValueError(f"{feature} must be positive")
+            if feature in precisions:
+                number = float(np.round(number, precisions[feature]))
             normalized[feature] = number
             row.append(number)
         probability = float(self.clf.predict_proba(np.asarray(row, float).reshape(1, -1))[0, 1])

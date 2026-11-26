@@ -1,11 +1,16 @@
 # Model provenance
 
-The public manifests describe fixed TabPFN 2.1.3 fit states. A3 is the default desktop model; A1F uses the same clinical and echocardiographic inputs and two fundus ratios without the two deep OCTA measures.
+The public manifests describe fixed TabPFN 2.1.3 fit states from the 361-participant angiography cohort. A3 is the desktop model with 14 predictors. A1F is its 12-predictor structural counterpart, using clinical and resting echocardiographic measures plus the fundus distance factor ratio, outer-ring ELM–IS/OS thickness, and mean RPE thickness. A3 adds deep parafoveal and perifoveal vessel density.
 
-Each manifest records predictor order, model identifier, permitted missing fields, fit-state and foundation-checkpoint SHA-256 hashes, cohort counts, and internal cross-validation results. Parameters are not estimated or selected during application use.
+| Model | Internal cross-validation AUC (median) |
+| --- | --- |
+| A1F (structural) | 0.803 |
+| A3 (full) | 0.819 |
 
-Fit states contain numerical training context and are provided on approved request to the corresponding author. They are excluded from this repository. Foundation checkpoints must be obtained separately from the pinned upstream source under its applicable terms. Public manifests exclude development-workstation paths.
+These estimates come from 20 repetitions of stratified fivefold cross-validation. The private deployment fit states use the same predictor order, preprocessing, and configuration as the cross-validation analysis and were fitted on the full cohort. Inference uses these frozen fit states.
 
-The loader verifies the original fit state and checkpoint. TabPFN 2.1.3 records an absolute checkpoint path in `init_params.json`; only that path is changed in a temporary local archive. Fitted arrays and inference settings remain unchanged. Synthetic vectors check predictions within `1e-5`.
+Each manifest records predictor order, measurement precision, permitted missing fields, fit-state and foundation-checkpoint SHA-256 hashes, cohort counts, and cross-validation settings. The default desktop interface uses A3. A1F can be checked with the numerical verification command.
 
-The previous arterial-density ridge implementation is replaced by the current diameter-ratio and distance-factor-ratio schema. It is not loaded as a substitute when TabPFN files are unavailable.
+Fit states are available on approved request to the corresponding author and contain numerical training context. Obtain the foundation checkpoint from the pinned upstream source under its terms. The loader verifies the file hashes. It relocates the checkpoint path in a temporary local archive before loading the fit state.
+
+The synthetic test vectors use invented input profiles. Verification uses separate CPU and CUDA reference values and an absolute tolerance of `1e-5` for the active device.

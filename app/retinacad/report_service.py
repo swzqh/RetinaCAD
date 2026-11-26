@@ -21,10 +21,11 @@ FIELD_LABELS = {
     "LVMI_g_m2": ("Left ventricular mass index", "g/m²"),
     "RWT": ("Relative wall thickness", "unitless"),
     "LVDdI_mm_m2": ("Indexed LV end-diastolic diameter", "mm/m²"),
-    "L2ParaFovea": ("Deep parafoveal vessel density", "device output"),
-    "L2PeriFovea": ("Deep perifoveal vessel density", "device output"),
-    "ratio_AV_DF": ("Artery-to-vein tortuosity distance-factor ratio", "pipeline output"),
-    "ratio_AV_medianDiameter": ("Artery-to-vein median diameter ratio", "unitless"),
+    "L2ParaFovea": ("Deep parafoveal vessel density", "%"),
+    "L2PeriFovea": ("Deep perifoveal vessel density", "%"),
+    "ratio_AV_DF": ("Artery-to-vein tortuosity distance-factor ratio", "unitless"),
+    "ELM_ISOS_OuterRing_um": ("Outer-ring ELM–IS/OS thickness", "µm"),
+    "RPE_Mean_um": ("Mean RPE thickness", "µm"),
 }
 
 
@@ -112,7 +113,7 @@ footer {{ padding: 14px 32px; border-top: 1px solid #dadadd; color: #6e6e73; fon
 <header><h1>Retinal–Coronary Reference Assessment</h1><p>RetinaCAD · Local research tool</p></header>
 <main>
 <div class="result"><div><div style="color:#6e6e73;font-size:13px">Research model probability</div><div class="probability">{result.probability * 100:.1f}%</div></div>
-<div class="meta">Case code: {html.escape(case_code or 'Not provided')}<br>Image: {html.escape(image_name or 'Not loaded')}<br>Phenotypes: {html.escape(phenotype_source or 'Not recorded')}<br>{datetime.now().strftime('%Y-%m-%d %H:%M')}</div></div>
+<div class="meta">Case code: {html.escape(case_code or 'Not provided')}<br>Image: {html.escape(image_name or 'Not loaded')}<br>DF ratio source: {html.escape(phenotype_source or 'Not recorded')}<br>{datetime.now().strftime('%Y-%m-%d %H:%M')}</div></div>
 <h2>Model inputs</h2><table><thead><tr><th>Variable</th><th>Value</th><th>Unit / coding</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 {f'<h2>Image technical check</h2><table><tbody>{qc_rows}</tbody></table>' if qc_rows else ''}
 <div class="notice">For research reference only. Independent clinical validation is required before clinical use. This tool does not replace coronary angiography, clinical judgment, or future-event risk assessment.</div>

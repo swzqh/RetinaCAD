@@ -44,14 +44,14 @@ class UIStateTests(unittest.TestCase):
         self.app._active_extraction_token = token
         before = (
             self.app.number_vars["ratio_AV_DF"].get(),
-            self.app.number_vars["ratio_AV_medianDiameter"].get(),
+            self.app.number_vars["RPE_Mean_um"].get(),
         )
 
         self.app._pipeline_completed(PipelineResult(df_ratio=1.0, ratio=1.2), token)
 
         after = (
             self.app.number_vars["ratio_AV_DF"].get(),
-            self.app.number_vars["ratio_AV_medianDiameter"].get(),
+            self.app.number_vars["RPE_Mean_um"].get(),
         )
         self.assertEqual(after, before)
         self.assertIsNone(self.app._active_extraction_token)

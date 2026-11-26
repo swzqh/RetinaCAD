@@ -30,6 +30,13 @@ class ModelBoundaryTests(unittest.TestCase):
         expected = [self.values[f] for f in self.model.features]
         np.testing.assert_array_equal(self.model.clf.row[0], expected)
 
+    def test_study_precision_is_applied_before_prediction_and_export(self):
+        values = dict(self.values, ratio_AV_DF=1.00236, ELM_ISOS_OuterRing_um=34.26)
+        result = self.model.predict(values)
+        self.assertEqual(result.values["ratio_AV_DF"], 1.0024)
+        self.assertEqual(result.values["ELM_ISOS_OuterRing_um"], 34.3)
+        self.assertEqual(self.model.clf.row[0, self.model.features.index("ratio_AV_DF")], 1.0024)
+
     def test_retired_density_schema_is_rejected(self):
         self.values["VD"] = self.values.pop("ratio_AV_DF")
         with self.assertRaisesRegex(ValueError, "schema mismatch"):
@@ -46,7 +53,7 @@ class ModelBoundaryTests(unittest.TestCase):
                 self.model.predict(values)
 
     def test_binary_and_ratio_validation(self):
-        for field, invalid in (("Male", 2), ("ratio_AV_DF", 0), ("ratio_AV_medianDiameter", -1), ("Age", float("inf"))):
+        for field, invalid in (("Male", 2), ("ratio_AV_DF", 0), ("RPE_Mean_um", -1), ("ELM_ISOS_OuterRing_um", 0), ("Age", float("inf"))):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.model.predict(dict(self.values, **{field: invalid}))
 

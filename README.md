@@ -1,10 +1,10 @@
 # RetinaCAD
 
-RetinaCAD is a local desktop research application for assessing angiographic coronary atherosclerosis using clinical, resting echocardiographic, and retinal measurements. Its fixed A3 TabPFN model uses 13 predictors, including artery-to-vein median diameter and distance factor ratios and deep parafoveal and perifoveal vessel density.
+RetinaCAD is a local desktop research application for assessing angiographic coronary atherosclerosis. The fixed A3 TabPFN model combines five clinical factors, four resting echocardiographic measures, and five left-eye retinal measures: the artery-to-vein distance factor ratio, outer-ring ELM–IS/OS thickness, mean retinal pigment epithelium thickness, and deep parafoveal and perifoveal vessel density.
 
-The application accompanies **Retinal vascular morphology and deep macular perfusion in coronary atherosclerosis: genetic associations and clinical imaging**. The model was developed in 150 participants, including 104 with study-defined coronary disease. Its median AUC across 20 repetitions of stratified fivefold cross-validation was 0.801. Independent clinical validation is required before clinical use.
+The application accompanies **Retinal Vascular Morphology, Layer Thickness, and Deep Macular Perfusion in Coronary Atherosclerosis: Genetic Associations and Clinical Imaging**. The study cohort included 361 participants, 198 with angiographic coronary atherosclerosis. The full model had a median AUC of 0.819 in 20 repetitions of stratified fivefold cross-validation. The software is for research use.
 
-**Prediction requires approved model files.** Source code, model manifests, and synthetic test cases are public. TabPFN fit states retain participant-level training context and may be requested from the corresponding author, Yuqing Lan, at **lanyq@mail.sysu.edu.cn**, subject to ethical and institutional restrictions. Patient records, patient images, fit states, and foundation checkpoints are not included here.
+The repository provides source code, model manifests, and synthetic test cases. To run inference, request the approved fit state from the corresponding author, Yuqing Lan, at **lanyq@mail.sysu.edu.cn**, subject to ethical and institutional approval. Keep the fit state in a private local directory because it retains participant-level training context.
 
 ## Install and run
 
@@ -30,7 +30,7 @@ Add `--demo` to load synthetic demonstration inputs. This also requires the appr
 ## Use
 
 1. Optionally select a fundus image in **Image review**.
-2. Enter clinical, echocardiographic, OCTA, and fundus measurements in **Study inputs**.
+2. Enter clinical and echocardiographic measures, the left-eye fundus distance factor ratio, and structural OCT and OCTA measurements in **Study inputs**.
 3. Calculate the probability in **Result** and export matching HTML and JSON reports.
 
 Changing inputs or selecting another image clears the previous result before export. Reports record the model identifier, measurements, missing fields, and available image provenance. Inference and image processing run locally and do not upload images or measurements.
@@ -56,11 +56,11 @@ With approved model files configured, check fixed inference against the 10 publi
 .venv\Scripts\python.exe model/verify_models.py --model A3
 ```
 
-The absolute tolerance is `1e-5` to allow small CPU/GPU differences. A1F manifests and synthetic vectors describe the fixed model without the two OCTA predictors; `--model all` checks both when both approved fit states are available. These numerical checks do not estimate clinical performance.
+The verifier selects the CPU or CUDA reference values for the active device and uses an absolute tolerance of `1e-5`. A1F is the structural model with 12 predictors. Run `--model all` to check both models when both approved fit states are available.
 
 ## Optional fundus extraction
 
-Manual entry works without the image-processing engine. Automatic extraction uses separately installed L-WNET segmentation, optic-disc localization, and ARIA vessel measurements. It returns `ratio_AV_medianDiameter` and `ratio_AV_DF` using the study definitions.
+Manual entry works without the image-processing engine. Automatic extraction uses separately installed L-WNET segmentation, optic-disc localization, and ARIA vessel measurements. It fills the distance factor ratio field. Enter OCT layer thickness and OCTA vessel density from the imaging measurements.
 
 Follow [External pipeline setup](docs/EXTERNAL_PIPELINE.md). A local replacement can use the [pipeline contract](app/EXTERNAL_PIPELINE_CONTRACT.md). Obtain upstream source and weights separately under their applicable terms.
 

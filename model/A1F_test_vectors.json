@@ -2,171 +2,191 @@
   {
     "case_id": "SYNTHETIC_01",
     "inputs": {
-      "Age": 45.0,
-      "Male": 1.0,
-      "HTN": 0.0,
-      "DM": 1.0,
-      "Smoke": 0.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 0.8419318,
-      "ratio_AV_DF": 0.9908469
+      "Age": 46,
+      "Male": 0,
+      "HTN": 0,
+      "DM": 0,
+      "Smoke": 0,
+      "LVEF_pct": 56,
+      "LVMI_g_m2": 76,
+      "RWT": 0.29,
+      "LVDdI_mm_m2": 23,
+      "ratio_AV_DF": 0.985,
+      "ELM_ISOS_OuterRing_um": 29.1,
+      "RPE_Mean_um": 22.0
     },
-    "expected_probability": 0.685478925704956
+    "expected_probability": 0.052306514233350754,
+    "expected_probability_cpu": 0.05162080377340317
   },
   {
     "case_id": "SYNTHETIC_02",
     "inputs": {
-      "Age": 49.0,
-      "Male": 0.0,
-      "HTN": 1.0,
-      "DM": 0.0,
-      "Smoke": 1.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 0.9058044399999999,
-      "ratio_AV_DF": 0.9929844000000001
+      "Age": 49,
+      "Male": 1,
+      "HTN": 0,
+      "DM": 0,
+      "Smoke": 0,
+      "LVEF_pct": 58,
+      "LVMI_g_m2": 80,
+      "RWT": 0.305,
+      "LVDdI_mm_m2": 24,
+      "ratio_AV_DF": 0.9877,
+      "ELM_ISOS_OuterRing_um": 30.1,
+      "RPE_Mean_um": 22.55
     },
-    "expected_probability": 0.6712949872016907
+    "expected_probability": 0.16585862636566162,
+    "expected_probability_cpu": 0.16801369190216064
   },
   {
     "case_id": "SYNTHETIC_03",
     "inputs": {
-      "Age": 53.0,
-      "Male": 1.0,
-      "HTN": 0.0,
-      "DM": 1.0,
-      "Smoke": 0.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 0.9733875,
-      "ratio_AV_DF": 0.99377684
+      "Age": 52,
+      "Male": 0,
+      "HTN": 1,
+      "DM": 0,
+      "Smoke": 0,
+      "LVEF_pct": 60,
+      "LVMI_g_m2": 84,
+      "RWT": 0.32,
+      "LVDdI_mm_m2": 25,
+      "ratio_AV_DF": 0.9904,
+      "ELM_ISOS_OuterRing_um": 31.2,
+      "RPE_Mean_um": 23.1
     },
-    "expected_probability": 0.7406132221221924
+    "expected_probability": 0.12473487854003906,
+    "expected_probability_cpu": 0.12474048882722855
   },
   {
     "case_id": "SYNTHETIC_04",
     "inputs": {
-      "Age": 57.0,
-      "Male": 0.0,
-      "HTN": 1.0,
-      "DM": 0.0,
-      "Smoke": 1.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.01559878,
-      "ratio_AV_DF": 0.99492166
+      "Age": 55,
+      "Male": 1,
+      "HTN": 1,
+      "DM": 1,
+      "Smoke": 0,
+      "LVEF_pct": 62,
+      "LVMI_g_m2": 88,
+      "RWT": 0.335,
+      "LVDdI_mm_m2": 26,
+      "ratio_AV_DF": 0.9931,
+      "ELM_ISOS_OuterRing_um": 32.2,
+      "RPE_Mean_um": 23.65
     },
-    "expected_probability": 0.6966167688369751
+    "expected_probability": 0.5307751893997192,
+    "expected_probability_cpu": 0.5215683579444885
   },
   {
     "case_id": "SYNTHETIC_05",
     "inputs": {
-      "Age": 61.0,
-      "Male": 1.0,
-      "HTN": 0.0,
-      "DM": 1.0,
-      "Smoke": 0.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.06593446,
-      "ratio_AV_DF": 0.99591452
+      "Age": 58,
+      "Male": 0,
+      "HTN": 0,
+      "DM": 1,
+      "Smoke": 1,
+      "LVEF_pct": 64,
+      "LVMI_g_m2": 92,
+      "RWT": 0.35,
+      "LVDdI_mm_m2": 27,
+      "ratio_AV_DF": 0.9958,
+      "ELM_ISOS_OuterRing_um": 33.2,
+      "RPE_Mean_um": 24.2
     },
-    "expected_probability": 0.7076363563537598
+    "expected_probability": 0.28811410069465637,
+    "expected_probability_cpu": 0.2894930839538574
   },
   {
     "case_id": "SYNTHETIC_06",
     "inputs": {
-      "Age": 65.0,
-      "Male": 0.0,
-      "HTN": 1.0,
-      "DM": 0.0,
-      "Smoke": 1.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.1028755000000001,
-      "ratio_AV_DF": 0.9968645
+      "Age": 61,
+      "Male": 1,
+      "HTN": 0,
+      "DM": 1,
+      "Smoke": 1,
+      "LVEF_pct": 66,
+      "LVMI_g_m2": 96,
+      "RWT": 0.365,
+      "LVDdI_mm_m2": 28,
+      "ratio_AV_DF": 0.9985,
+      "ELM_ISOS_OuterRing_um": 34.2,
+      "RPE_Mean_um": 24.75
     },
-    "expected_probability": 0.7094966769218445
+    "expected_probability": 0.6568725109100342,
+    "expected_probability_cpu": 0.6537133455276489
   },
   {
     "case_id": "SYNTHETIC_07",
     "inputs": {
-      "Age": 69.0,
-      "Male": 1.0,
-      "HTN": 0.0,
-      "DM": 1.0,
-      "Smoke": 0.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.1315206199999999,
-      "ratio_AV_DF": 0.9975963
+      "Age": 64,
+      "Male": 0,
+      "HTN": 1,
+      "DM": 0,
+      "Smoke": 1,
+      "LVEF_pct": 68,
+      "LVMI_g_m2": 100,
+      "RWT": 0.38,
+      "LVDdI_mm_m2": 29,
+      "ratio_AV_DF": 1.0012,
+      "ELM_ISOS_OuterRing_um": 35.3,
+      "RPE_Mean_um": 25.3
     },
-    "expected_probability": 0.6931648850440979
+    "expected_probability": 0.8484716415405273,
+    "expected_probability_cpu": 0.8496147990226746
   },
   {
     "case_id": "SYNTHETIC_08",
     "inputs": {
-      "Age": 73.0,
-      "Male": 0.0,
-      "HTN": 1.0,
-      "DM": 0.0,
-      "Smoke": 1.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.1619822,
-      "ratio_AV_DF": 0.99821274
+      "Age": 67,
+      "Male": 1,
+      "HTN": 1,
+      "DM": 0,
+      "Smoke": 1,
+      "LVEF_pct": 70,
+      "LVMI_g_m2": 104,
+      "RWT": 0.395,
+      "LVDdI_mm_m2": 30,
+      "ratio_AV_DF": 1.0039,
+      "ELM_ISOS_OuterRing_um": 36.3,
+      "RPE_Mean_um": 25.85
     },
-    "expected_probability": 0.7370994687080383
+    "expected_probability": 0.9758549928665161,
+    "expected_probability_cpu": 0.975908100605011
   },
   {
     "case_id": "SYNTHETIC_09",
     "inputs": {
-      "Age": 77.0,
-      "Male": 1.0,
-      "HTN": 0.0,
-      "DM": 1.0,
-      "Smoke": 0.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.2288593,
-      "ratio_AV_DF": 0.9993617800000001
+      "Age": 70,
+      "Male": 0,
+      "HTN": 0,
+      "DM": 0,
+      "Smoke": 0,
+      "LVEF_pct": 72,
+      "LVMI_g_m2": null,
+      "RWT": 0.41,
+      "LVDdI_mm_m2": 31,
+      "ratio_AV_DF": 1.0066,
+      "ELM_ISOS_OuterRing_um": 37.3,
+      "RPE_Mean_um": 26.4
     },
-    "expected_probability": 0.7431029677391052
+    "expected_probability": 0.7991249561309814,
+    "expected_probability_cpu": 0.7997732162475586
   },
   {
     "case_id": "SYNTHETIC_10",
     "inputs": {
-      "Age": 81.0,
-      "Male": 0.0,
-      "HTN": 1.0,
-      "DM": 0.0,
-      "Smoke": 1.0,
-      "LVEF_pct": 68.0,
-      "LVMI_g_m2": 91.4332131518045,
-      "RWT": 0.37617924528301894,
-      "LVDdI_mm_m2": 28.186266938423316,
-      "ratio_AV_medianDiameter": 1.26259682,
-      "ratio_AV_DF": 1.00036906
+      "Age": 73,
+      "Male": 1,
+      "HTN": 0,
+      "DM": 1,
+      "Smoke": 0,
+      "LVEF_pct": 74,
+      "LVMI_g_m2": 112,
+      "RWT": null,
+      "LVDdI_mm_m2": 32,
+      "ratio_AV_DF": 1.0093,
+      "ELM_ISOS_OuterRing_um": 38.4,
+      "RPE_Mean_um": 26.95
     },
-    "expected_probability": 0.8215277194976807
+    "expected_probability": 0.8937135934829712,
+    "expected_probability_cpu": 0.8914457559585571
   }
 ]

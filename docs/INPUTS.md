@@ -1,6 +1,6 @@
 # Input definitions
 
-The fixed A3 model uses these 13 keys in the manifest's order.
+The fixed A3 model uses these 14 keys in the manifest's order.
 
 | Key | Measurement | Unit or coding |
 | --- | --- | --- |
@@ -13,14 +13,15 @@ The fixed A3 model uses these 13 keys in the manifest's order.
 | `LVMI_g_m2` | Left ventricular mass index | g/m² |
 | `RWT` | Relative wall thickness | unitless |
 | `LVDdI_mm_m2` | Indexed LV end-diastolic diameter | mm/m² |
-| `L2ParaFovea` | Deep parafoveal vessel density | original device-output scale |
-| `L2PeriFovea` | Deep perifoveal vessel density | original device-output scale |
-| `ratio_AV_medianDiameter` | Median arterial diameter divided by median venous diameter | unitless |
 | `ratio_AV_DF` | Median arterial distance factor divided by median venous distance factor | unitless |
+| `ELM_ISOS_OuterRing_um` | Mean external limiting membrane to ellipsoid zone thickness in the 3–6 mm annulus | µm |
+| `RPE_Mean_um` | Overall mean retinal pigment epithelium thickness | µm |
+| `L2ParaFovea` | Deep parafoveal vessel density (1–3 mm annulus) | % |
+| `L2PeriFovea` | Deep perifoveal vessel density (3–6 mm annulus) | % |
 
-Distance factor is vessel path length divided by chord length. `ratio_AV_DF` describes relative arterial and venous tortuosity, not fractal dimension. The retired `VD` arterial-density key cannot substitute for it. Use the explicit diameter-ratio key instead of the retired `Ratio` alias.
+Distance factor is vessel path length divided by chord length. `ratio_AV_DF` describes relative arterial and venous tortuosity, not fractal dimension. The application rounds the ratio to four decimal places and outer-ring ELM–IS/OS thickness to 0.1 µm, matching the study analysis.
 
-OCTA values retain the device-output percentage scale; do not divide by 100. L2 is the device-defined deep vascular complex. Parafoveal and perifoveal annuli have diameters of 1–3 mm and 3–6 mm, respectively.
+Use left-eye imaging measurements. ELM–IS/OS is the distance between the manually marked external limiting membrane and the ellipsoid zone at the inner/outer segment junction. RPE thickness is the overall mean from the structural OCT segmentation. OCTA values retain the device-output percentage scale; do not divide by 100. L2 is the device-defined deep vascular complex. Parafoveal and perifoveal annuli have diameters of 1–3 mm and 3–6 mm, respectively.
 
 All keys must be present. The inference service permits explicit missing values only for `LVMI_g_m2` and `RWT`, handled by the fitted TabPFN preprocessing. The desktop interface requests complete measurements.
 

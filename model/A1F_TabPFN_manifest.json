@@ -1,5 +1,5 @@
 {
-  "model_id": "A1F_TABPFN_V2_20261102_SUPPLIED_INPUT_REVIEW",
+  "model_id": "A1F_TABPFN_V2_ANGIO361",
   "algorithm": "TabPFN v2",
   "package_version": "2.1.3",
   "feature_order": [
@@ -12,35 +12,49 @@
     "LVMI_g_m2",
     "RWT",
     "LVDdI_mm_m2",
-    "ratio_AV_medianDiameter",
-    "ratio_AV_DF"
+    "ratio_AV_DF",
+    "ELM_ISOS_OuterRing_um",
+    "RPE_Mean_um"
   ],
   "fundus_source_variables": [
-    "ratio_AV_medianDiameter",
     "ratio_AV_DF"
   ],
   "fit_state_file": "A1F.tabpfn_fit",
-  "fit_state_sha256": "16b0ee7a07fd21ca5ccd14c06074296fc50085201f109345a00bf329e4e3d6c3",
+  "fit_state_sha256": "db30eca60303a51fcd5f2581bf0d0677a3f3956ef2a8098a365eef96bf88e531",
   "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
   "input_status": "USER_SUPPLIED_MEASUREMENTS",
   "clinical_validity_established": false,
   "use": "RESEARCH_ONLY",
-  "training_n": 150,
-  "CAD_n": 104,
+  "training_n": 361,
+  "CAD_n": 198,
   "nullable_features": [
     "LVMI_g_m2",
     "RWT"
   ],
-  "outcome_definition": "Angiographic CAD: at least 20% fixed coronary stenosis",
-  "source_sha256": "89c54cf1a35a4c40b1acc43484178b3198e3e7759515efa5f3cc694ac3b3b25b",
-  "apparent_auc": 0.9487876254180602,
+  "outcome_definition": "Angiographic coronary atherosclerosis: at least 20% fixed coronary stenosis",
+  "apparent_auc": 0.9425543781372002,
   "internal_validation": {
-    "auc_median": 0.7850125418060201,
+    "auc_median": 0.8027204560946892,
     "repetitions": 20,
     "folds": 5
   },
   "privacy": "Fit state contains numerical training context; keep local, do not include in a public source repository.",
   "checkpoint_file": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
   "checkpoint_source": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf/tree/275f19d2add9c2c0de38f9ebaded3856599fa2e7",
-  "fit_state_access": "Request from the corresponding author; training context is not included in this public repository."
+  "fit_state_access": "Request from the corresponding author; training context is not included in this public repository.",
+  "measurement_precision": {
+    "ratio_AV_DF": 4,
+    "ELM_ISOS_OuterRing_um": 1
+  },
+  "training_configuration": {
+    "random_state": 20260727,
+    "n_estimators": 8,
+    "binary_categorical_inputs": [
+      "Male",
+      "HTN",
+      "DM",
+      "Smoke"
+    ],
+    "inference_precision": "float32"
+  }
 }

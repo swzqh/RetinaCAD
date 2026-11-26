@@ -26,10 +26,11 @@ FIELD_SPECS = {
     "LVMI_g_m2": ("LV mass index", "g/m²", 10, 400),
     "RWT": ("Relative wall thickness", "unitless", 0.05, 1.5),
     "LVDdI_mm_m2": ("LVDd index", "mm/m²", 5, 80),
-    "L2ParaFovea": ("Deep parafoveal VD", "device output", 0, 100),
-    "L2PeriFovea": ("Deep perifoveal VD", "device output", 0, 100),
+    "L2ParaFovea": ("Deep parafoveal VD", "%", 0, 100),
+    "L2PeriFovea": ("Deep perifoveal VD", "%", 0, 100),
     "ratio_AV_DF": ("Artery/vein distance-factor ratio", "unitless", 0.1, 3),
-    "ratio_AV_medianDiameter": ("Artery/vein diameter ratio", "unitless", 0.01, 3),
+    "ELM_ISOS_OuterRing_um": ("Outer-ring ELM–IS/OS thickness", "µm", 1, 150),
+    "RPE_Mean_um": ("Mean RPE thickness", "µm", 1, 150),
 }
 
 BINARY_LABELS = {
@@ -330,7 +331,7 @@ class RetinaCADApp:
         status = self.pipeline.status()
         self.pipeline_title = tk.Label(
             inspector,
-            text="Automatic DF ratio and diameter ratio",
+            text="Automatic DF ratio extraction",
             bg=COLORS["surface"],
             fg=COLORS["primary_text"] if status.available else COLORS["amber"],
             font=(FONT, TYPE["section"], "bold"),
@@ -355,7 +356,7 @@ class RetinaCADApp:
         self.pipeline_detail.grid(row=0, column=0, columnspan=2, sticky="new")
         self.pipeline_button = ttk.Button(
             actions,
-            text="Extract DF ratio + diameter ratio",
+            text="Extract DF ratio",
             style="Primary.TButton" if status.available else "Secondary.TButton",
             command=self._run_pipeline,
         )
@@ -424,13 +425,15 @@ class RetinaCADApp:
             self._add_number_field(form, row + index // 2, index % 2, key)
         row += 2
 
-        row = self._section_heading(form, row, "OCTA parameters")
-        self._add_number_field(form, row, 0, "L2ParaFovea")
-        self._add_number_field(form, row, 1, "L2PeriFovea")
+        row = self._section_heading(form, row, "Retinal structure")
+        self._add_number_field(form, row, 0, "ratio_AV_DF")
+        row += 1
+        self._add_number_field(form, row, 0, "ELM_ISOS_OuterRing_um")
+        self._add_number_field(form, row, 1, "RPE_Mean_um")
         row += 1
         tk.Label(
             form,
-            text="Keep the original study scale. Do not multiply or divide OCTA values by 100.",
+            text="Enter left-eye OCT measurements. The ELM–IS/OS outer ring has diameters of 3–6 mm.",
             bg=COLORS["surface"],
             fg=COLORS["muted"],
             font=(FONT, TYPE["support"]),
@@ -438,20 +441,20 @@ class RetinaCADApp:
         ).grid(row=row, column=0, columnspan=2, sticky="ew", padx=24, pady=(0, 9))
         row += 1
 
-        row = self._section_heading(
-            form, row, "Retinal phenotypes", badge="Automatic or manual"
-        )
-        self._add_number_field(form, row, 0, "ratio_AV_DF")
-        self._add_number_field(form, row, 1, "ratio_AV_medianDiameter")
+        row = self._section_heading(form, row, "OCTA parameters")
+        self._add_number_field(form, row, 0, "L2ParaFovea")
+        self._add_number_field(form, row, 1, "L2PeriFovea")
         row += 1
         tk.Label(
             form,
-            text="DF ratio = DF_artery / DF_vein; diameter ratio = artery / vein.",
+            text="Enter left-eye vessel density as a percentage, for example 53 for 53%.",
             bg=COLORS["surface"],
             fg=COLORS["muted"],
             font=(FONT, TYPE["support"]),
             anchor="w",
-        ).grid(row=row, column=0, columnspan=2, sticky="ew", padx=24, pady=(0, 22))
+        ).grid(row=row, column=0, columnspan=2, sticky="ew", padx=24, pady=(0, 9))
+        row += 1
+
         scroll.track_focus(form)
 
         footer = tk.Frame(page, bg=COLORS["canvas"])
@@ -524,7 +527,7 @@ class RetinaCADApp:
         core.grid_columnconfigure(0, weight=1)
         tk.Label(
             core,
-            text="CAD reference probability",
+            text="Coronary atherosclerosis probability",
             bg=COLORS["primary_soft"],
             fg=COLORS["primary_text"],
             font=(FONT, TYPE["section"], "bold"),
@@ -573,9 +576,10 @@ class RetinaCADApp:
         )
         self.result_case_label = self._result_detail_row(details, 3, "Case", "Not specified")
         self.result_df_ratio_label = self._result_detail_row(details, 4, "Distance-factor ratio", "--")
-        self.result_ratio_label = self._result_detail_row(details, 5, "Diameter ratio", "--")
-        self.result_source_label = self._result_detail_row(details, 6, "Phenotypes", "--")
-        details.grid_rowconfigure(7, weight=1)
+        self.result_elm_label = self._result_detail_row(details, 5, "Outer-ring ELM–IS/OS", "--")
+        self.result_rpe_label = self._result_detail_row(details, 6, "Mean RPE thickness", "--")
+        self.result_source_label = self._result_detail_row(details, 7, "DF ratio source", "--")
+        details.grid_rowconfigure(8, weight=1)
         tk.Label(
             details,
             text=(
@@ -588,7 +592,7 @@ class RetinaCADApp:
             anchor="sw",
             justify="left",
             wraplength=350,
-        ).grid(row=7, column=0, sticky="sew", padx=34, pady=(10, 18))
+        ).grid(row=8, column=0, sticky="sew", padx=34, pady=(10, 18))
 
         footer = tk.Frame(page, bg=COLORS["canvas"])
         footer.grid(row=2, column=0, sticky="ew", padx=30, pady=(15, 23))
@@ -720,7 +724,7 @@ class RetinaCADApp:
             )
 
     def _on_case_changed(self, field: str | None) -> None:
-        if field in {"ratio_AV_DF", "ratio_AV_medianDiameter"} and not self._applying_pipeline_result:
+        if field == "ratio_AV_DF" and not self._applying_pipeline_result:
             self.phenotype_source = "manual"
         if self._tracking_ready:
             self._invalidate_result()
@@ -734,7 +738,8 @@ class RetinaCADApp:
         self.result_state.configure(text="Inputs changed - recalculate", fg=COLORS["amber"])
         self.result_case_label.configure(text="Not calculated")
         self.result_df_ratio_label.configure(text="--")
-        self.result_ratio_label.configure(text="--")
+        self.result_elm_label.configure(text="--")
+        self.result_rpe_label.configure(text="--")
         self.result_source_label.configure(text="--")
         self.export_button.configure(state="disabled")
         self.action_status.configure(
@@ -845,7 +850,6 @@ class RetinaCADApp:
             self._applying_pipeline_result = True
             try:
                 self.number_vars["ratio_AV_DF"].set("")
-                self.number_vars["ratio_AV_medianDiameter"].set("")
             finally:
                 self._applying_pipeline_result = False
             self.phenotype_source = "manual"
@@ -919,7 +923,7 @@ class RetinaCADApp:
         if image_token != self._image_identity(self.image_path):
             self._active_extraction_token = None
             self.choose_image_button.configure(state="normal")
-            self.pipeline_button.configure(text="Extract DF ratio + diameter ratio", state="normal")
+            self.pipeline_button.configure(text="Extract DF ratio", state="normal")
             self.pipeline_title.configure(text="Image changed", fg=COLORS["amber"])
             self.pipeline_detail.configure(
                 text="The extraction result was discarded. Run it again for the current image."
@@ -930,15 +934,14 @@ class RetinaCADApp:
         self._applying_pipeline_result = True
         try:
             self.number_vars["ratio_AV_DF"].set(f"{result.df_ratio:.12g}")
-            self.number_vars["ratio_AV_medianDiameter"].set(f"{result.ratio:.12g}")
         finally:
             self._applying_pipeline_result = False
         self.phenotype_source = "automatic"
         self.pipeline_button.configure(text="Phenotypes extracted", state="normal")
-        self.pipeline_title.configure(text="DF ratio and diameter ratio ready", fg=COLORS["success"])
-        self.pipeline_detail.configure(text="The extracted values are available in Study inputs.")
+        self.pipeline_title.configure(text="DF ratio ready", fg=COLORS["success"])
+        self.pipeline_detail.configure(text="The extracted ratio is available in Study inputs.")
         self.action_status.configure(
-            text="DF ratio and diameter ratio are ready. Complete the remaining inputs.", fg=COLORS["success"]
+            text="DF ratio is ready. Complete the remaining inputs.", fg=COLORS["success"]
         )
         self._show_page("inputs")
 
@@ -947,7 +950,7 @@ class RetinaCADApp:
             return
         self._active_extraction_token = None
         self.choose_image_button.configure(state="normal")
-        self.pipeline_button.configure(text="Extract DF ratio + diameter ratio", state="normal")
+        self.pipeline_button.configure(text="Extract DF ratio", state="normal")
         self.pipeline_title.configure(text="Extraction failed", fg=COLORS["danger"])
         self.pipeline_detail.configure(text="Review the error and try again.")
         messagebox.showerror("Extraction failed", detail, parent=self.root)
@@ -1026,10 +1029,11 @@ class RetinaCADApp:
         )
         percent = result.probability * 100
         self.probability_label.configure(text=f"{percent:.1f}%", fg=COLORS["primary_text"])
-        self.result_state.configure(text=f"Phenotypes: {source}", fg=COLORS["success"])
+        self.result_state.configure(text=f"DF ratio: {source}", fg=COLORS["success"])
         self.result_case_label.configure(text=self.last_snapshot.case_code or "Not specified")
         self.result_df_ratio_label.configure(text=f"{result.values['ratio_AV_DF']:g}")
-        self.result_ratio_label.configure(text=f"{result.values['ratio_AV_medianDiameter']:g}")
+        self.result_elm_label.configure(text=f"{result.values['ELM_ISOS_OuterRing_um']:g} µm")
+        self.result_rpe_label.configure(text=f"{result.values['RPE_Mean_um']:g} µm")
         self.result_source_label.configure(text=source)
         self.export_button.configure(state="normal")
         self.action_status.configure(
@@ -1092,16 +1096,17 @@ class RetinaCADApp:
         self.qc_badge.grid(row=0, column=1, sticky="e")
         status = self.pipeline.status()
         self.pipeline_title.configure(
-            text="Automatic DF ratio and diameter ratio",
+            text="Automatic DF ratio extraction",
             fg=COLORS["primary_text"] if status.available else COLORS["amber"],
         )
         self.pipeline_detail.configure(text=status.detail)
-        self.pipeline_button.configure(text="Extract DF ratio + diameter ratio", state="normal")
+        self.pipeline_button.configure(text="Extract DF ratio", state="normal")
         self.probability_label.configure(text="--", fg=COLORS["ink"])
         self.result_state.configure(text="No calculation yet", fg=COLORS["muted"])
         self.result_case_label.configure(text="Not specified")
         self.result_df_ratio_label.configure(text="--")
-        self.result_ratio_label.configure(text="--")
+        self.result_elm_label.configure(text="--")
+        self.result_rpe_label.configure(text="--")
         self.result_source_label.configure(text="--")
         self.export_button.configure(state="disabled")
         self.action_status.configure(
@@ -1167,7 +1172,8 @@ class RetinaCADApp:
             "L2ParaFovea": 53,
             "L2PeriFovea": 49,
             "ratio_AV_DF": 1.0,
-            "ratio_AV_medianDiameter": 1.09,
+            "ELM_ISOS_OuterRing_um": 35.6,
+            "RPE_Mean_um": 23.4,
         }
         self.case_code_var.set("DEMO-001")
         for key, value in demo.items():

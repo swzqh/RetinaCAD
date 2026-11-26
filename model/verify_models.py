@@ -17,9 +17,11 @@ def main():
     for name in (("A3", "A1F") if args.model == "all" else (args.model,)):
         model = LockedA3Model(ROOT / "model" / f"{name}_TabPFN_manifest.json")
         vectors = json.loads((ROOT / "model" / f"{name}_test_vectors.json").read_text(encoding="utf-8"))
-        errors = [abs(model.predict(v["inputs"]).probability - v["expected_probability"]) for v in vectors]
-        assert max(errors) <= 1e-5, (name, max(errors))
-        results.append({"model": name, "cases": len(vectors), "maximum_absolute_error": max(errors)})
+        device = model.clf.device_.type
+        reference = "expected_probability_cpu" if device == "cpu" else "expected_probability"
+        errors = [abs(model.predict(v["inputs"]).probability - v[reference]) for v in vectors]
+        assert max(errors) <= 1e-5, (name, device, max(errors))
+        results.append({"model": name, "device": device, "cases": len(vectors), "maximum_absolute_error": max(errors)})
     print(json.dumps(results, indent=2))
 
 
